@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf2">
+  <meta name="description" content="Find fresher-friendly jobs across India.">
+  <title>FirstStep — Jobs for freshers</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav-left" aria-label="Primary">
+      <a class="brand" href="./" aria-label="FirstStep home">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>FirstStep</span>
+      </a>
+      <a class="nav-link" href="#jobs">Job Hub</a>
+      <button class="nav-link" id="nav-internships" type="button">Internships</button>
+      <button class="nav-link" id="nav-remote" type="button">Remote</button>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-cta" href="#jobs">Browse jobs</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <span class="top-note">Jobs for freshers</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="hero-badge"><span class="badge-dot" aria-hidden="true"></span><span id="hero-badge-text">Fresher-friendly jobs, updated daily</span></p>
+      <h1 id="page-title">Find your <span class="accent">first opportunity</span>,<br>not just any job.</h1>
+      <p class="hero-copy">Hand-picked roles across India's top cities — no years-of-experience barrier, just a place to start.</p>
+      <div class="hero-actions">
+        <a class="hero-action" href="#jobs">Browse jobs</a>
+        <a class="hero-action secondary" id="hero-search-link" href="#jobs">Search by role</a>
+      </div>
+      <div class="hero-stats" id="hero-stats" hidden>
+        <div class="stat"><span class="stat-number" id="stat-jobs">—</span><span class="stat-label">Live jobs</span></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat"><span class="stat-number" id="stat-cities">—</span><span class="stat-label">Cities</span></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat"><span class="stat-number">100%</span><span class="stat-label">Fresher friendly</span></div>
+      </div>
+    </section>
+
+    <div class="marquee" id="marquee" aria-hidden="true" hidden>
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <section class="feed" id="jobs" aria-labelledby="feed-title">
+      <div class="feed-head">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-heading" id="feed-title">Explore jobs</h2>
+            <p class="section-copy">Find opportunities for the start of your career.</p>
+          </div>
+          <div class="filters" role="search">
+            <label class="field">
+              <span aria-hidden="true">⌕</span>
+              <span class="sr-only">Search job titles</span>
+              <input id="search" type="search" placeholder="Search job titles" autocomplete="off">
+            </label>
+            <div class="city-dropdown" id="city-dropdown">
+              <button class="field city-trigger" id="city-trigger" type="button" aria-label="Filter by city" aria-expanded="false" aria-controls="city-panel" disabled>
+                <span aria-hidden="true">⌖</span>
+                <span class="city-trigger-label" id="city-label">All cities</span>
+                <svg class="city-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+              <div class="city-panel" id="city-panel" hidden>
+                <label class="sr-only" for="city-search">Search cities</label>
+                <input class="city-search" id="city-search" type="search" placeholder="Search..." autocomplete="off">
+                <div class="city-options" role="group" aria-label="Cities">
+                  <label class="city-option all"><input id="city-all" type="checkbox">Select all</label>
+                  <div id="city-options"></div>
+                  <p class="city-empty" id="city-empty" hidden>No cities found.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-line">
+          <span id="result-count" aria-live="polite">Loading jobs…</span>
+          <details class="sort-menu" id="sort-menu">
+            <summary class="sort-trigger" aria-label="Sort jobs: Newest first">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <span id="sort-label">Newest first</span>
+            </summary>
+            <div class="sort-options" role="group" aria-label="Sort jobs by date">
+              <button class="sort-option" type="button" data-sort="newest" aria-pressed="true">
+                Newest first
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </button>
+              <button class="sort-option" type="button" data-sort="oldest" aria-pressed="false">
+                Oldest first
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </button>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="job-list" id="job-list" aria-live="polite" aria-busy="true"></div>
+      <button class="load-more" id="load-more" type="button" hidden>Load more jobs</button>
+      <p class="sr-only" id="load-status" aria-live="polite"></p>
+    </section>
+
+    <footer>This feed contains sample job listings.</footer>
+  </main>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
